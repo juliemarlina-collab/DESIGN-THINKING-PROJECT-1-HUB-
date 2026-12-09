@@ -1,0 +1,2 @@
+Workshop release — 9 December 2026
+Updated simulated persona: MakCik Aminah, 63, homemaker. Three approved infographic assets in assets/case-*.webp. Updated bilingual case journey, quiz and prompts; dedicated example pages, T05 and T06 references. Historical CAMP21 slides retained and labelled; their original text may differ. Interactive forms and storage keys unchanged. Prototype and Test use existing materials, not the rejected food-ordering images. Upload index.html, worksheets.html and assets/ at the repository root.
