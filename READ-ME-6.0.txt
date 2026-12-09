@@ -1,5 +1,0 @@
-DT STUDIO 6.0 - UPLOAD (ke root repo GitHub)
-1. Upload & Replace: index.html, empathy.html, define.html, ideate.html, prototype.html, test.html, studio3.js
-2. Upload baru: dt.css, studio6.js, fonts.css (pilihan), folder assets/fonts/ (4 fail .woff2)
-3. dt.css sudah mengandungi SEMUA gaya (website+studio3+studio4+studio5+studio6). Fail CSS lama tidak lagi diperlukan.
-4. Tekan Ctrl+Shift+R sekali selepas upload.
