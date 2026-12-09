@@ -1,2 +1,0 @@
-DT STUDIO 6.4 - ganti di root repo: index.html, empathy.html, define.html, ideate.html, prototype.html, test.html, studio3.js, studio6.js, dt.css
-Kekal: assets/fonts/. Tekan Ctrl+Shift+R selepas upload.
