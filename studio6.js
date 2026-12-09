@@ -18,6 +18,8 @@ var dr=document.createElement("aside");dr.className="hp-dr";dr.setAttribute("rol
 var bd=document.createElement("div");bd.className="hp-bd";bd.hidden=true;
 document.body.appendChild(bd);document.body.appendChild(dr);document.body.appendChild(fab);
 
+function X(en,bm){return bm?bi(esc(en),esc(bm)):esc(en)}
+function D(){return (window.BMS&&window.BMS[phase])||{}}
 function pct(){var n=(P&&P.steps?P.steps.length:0);var d=(done[phase]||[]).length;return n?Math.round(d/n*100):0}
 function build(){
   var h='<div class="hp-h"><div><small>'+(P?bi("You are in Phase "+P.n,"Anda berada di Fasa "+P.n):bi("Start here","Mula di sini"))+'</small><h2>'+(P?esc(P.name):bi("Your day in 5 steps","Hari anda dalam 5 fasa"))+'</h2></div><button class="hp-x" type="button" aria-label="Close">&#10005;</button></div><div class="hp-b">';
@@ -26,13 +28,13 @@ function build(){
     var n=P.steps.length,d=(done[phase]||[]).length;
     h+='<h3>'+bi("1. Follow these steps in order","1. Ikut langkah ini mengikut urutan")+'</h3><div class="hp-prog"><i style="width:'+pct()+'%"></i></div><div class="hp-pt">'+d+' / '+n+' '+bi("done","selesai")+'</div><ol class="hp-steps">';
     P.steps.forEach(function(s,i){var ok=(done[phase]||[]).indexOf(i)>-1;
-      h+='<li class="'+(ok?"ok":"")+'"><label><input type="checkbox" data-i="'+i+'"'+(ok?" checked":"")+'><span class="hp-t"><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></span></label><details><summary>'+bi("How?","Bagaimana?")+'</summary><p>'+esc(s[2])+'</p></details></li>'});
+      h+='<li class="'+(ok?"ok":"")+'"><label><input type="checkbox" data-i="'+i+'"'+(ok?" checked":"")+'><span class="hp-t"><b>'+X(s[0],(D().steps&&D().steps[i]||[])[0])+'</b><small>'+esc(s[1])+'</small></span></label><details><summary>'+bi("How?","Bagaimana?")+'</summary><p>'+X(s[2],(D().steps&&D().steps[i]||[])[1])+'</p></details></li>'});
     h+='</ol>';
     if(P.ai&&P.ai.length){h+='<h3>'+bi("2. Stuck? Copy a prompt into your AI assistant","2. Menghadapi masalah? Salin prompt ke pembantu AI")+'</h3>';
       P.ai.forEach(function(a,i){h+='<div class="hp-ai"><b>'+esc(a[0])+'</b><small>'+esc(a[1])+'</small><button type="button" class="hp-cp" data-ai="'+i+'">'+bi("Copy prompt","Salin prompt")+'</button></div>'})}
     if(P.tips&&P.tips.length){h+='<h3>'+bi("3. Avoid common mistakes","3. Elakkan kesilapan lazim")+'</h3><ul class="hp-tips">';
-      P.tips.forEach(function(t){h+='<li class="'+(/^do$/i.test(t[0])?"do":"dont")+'"><i>'+(/^do$/i.test(t[0])?"✓":"✕")+'</i><span>'+esc(t[1])+'</span></li>'});h+='</ul>'}
-    h+='<div class="hp-out"><small>'+bi("What you should have at the end","Hasil pada akhir fasa")+'</small><p>'+esc(P.out)+'</p></div>';
+      P.tips.forEach(function(t,ti){h+='<li class="'+(/^do$/i.test(t[0])?"do":"dont")+'"><i>'+(/^do$/i.test(t[0])?"✓":"✕")+'</i><span>'+X(t[1],D().tips&&D().tips[ti])+'</span></li>'});h+='</ul>'}
+    h+='<div class="hp-out"><small>'+bi("What you should have at the end","Hasil pada akhir fasa")+'</small><p>'+X(P.out,D().out)+'</p></div>';
   }else{
     h+='<p class="hp-goal">'+bi("Follow the phases in order. Each phase page tells you what to do, shows an example, and gives you a prompt if you get stuck.","Ikuti fasa mengikut urutan. Setiap halaman fasa menerangkan apa yang perlu dilakukan, menunjukkan contoh dan memberikan prompt sekiranya menghadapi masalah.")+'</p><ol class="hp-days">';
     (window.PH||[]).forEach(function(p){h+='<li><a href="'+p.id+'.html" style="--c:'+p.c+'"><b>'+p.n+'</b><span><strong>'+esc(p.name)+'</strong><small>'+esc(p.time)+'</small></span><i>&rarr;</i></a></li>'});h+='</ol>';
@@ -159,3 +161,5 @@ stepper();
   a.innerHTML='<span>'+bi("Welcome back"+(team?", "+team:""),"Selamat kembali"+(team?", "+team:""))+'</span><b>'+bi("Resume "+names[last],"Sambung "+names[last])+' &#8599;</b>';
   cta.appendChild(a);
 }catch(e){}})();
+
+document.addEventListener("click",function(e){var b=e.target.closest("[data-act=helpOpen]");if(b){var f=document.querySelector(".hp-fab");if(f)f.click()}});

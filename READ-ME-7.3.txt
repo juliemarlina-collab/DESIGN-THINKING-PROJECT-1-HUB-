@@ -1,0 +1,2 @@
+DT Studio 7.3 (UPDATE ONLY) - upload & replace: 6 HTML, studio3.js, studio6.js, dt.css. Ctrl+Shift+R.
+Removed the CAMP21 Visual guide slides (Ideate, Prototype, Test). Everything else same as 7.1.
