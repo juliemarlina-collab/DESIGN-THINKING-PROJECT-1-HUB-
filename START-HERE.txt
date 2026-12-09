@@ -1,7 +1,1 @@
-DT Studio — Website layout / Phase 1
-
-Upload index.html, website.css, worksheets.html and the assets folder to the repository root.
-The landing, welcome, group preparation and pre-test now use normal document scrolling. Phase navigation opens vertically arranged lesson sections. Existing student data uses the same dtjke2 localStorage key.
-The engineering welcome is updated; the 63-year-old manual-mop case study and the remaining module content are intentionally retained for the next content revision. Do not treat this ZIP as the final electrical innovation curriculum.
-Pre-test data is local unless exported. The code, group, survey and knowledge check are required for the new Continue button; research consent is optional.
-Browser visual test was blocked by the environment. Check desktop, tablet and phone after deployment.
+Phase 2: upload index.html, website.css, worksheets.html and assets/ to GitHub Pages. Empathy is a vertically scrolling studio with original student storage keys. Define, Ideate, Prototype and Test remain pending electrical-content redesign.
