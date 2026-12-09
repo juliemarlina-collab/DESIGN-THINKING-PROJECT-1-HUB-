@@ -1,4 +1,0 @@
-DT Studio 5.0 UPDATE ONLY
-Replace on GitHub: index.html, empathy.html, define.html, ideate.html, prototype.html, test.html, studio3.js. Add: studio5.css. Keep website.css, studio3.css, studio4.css, worksheets.html and assets/ as they are.
-Changes: hero with floating chips and stats row; five phase panels that expand on tap (tap once to open, tap again to enter the phase); MakCik Aminah is now 63 everywhere (persona, follow slide, prompts); persona facts match the approved infographic; Define slides show the approved infographics; new Ideate case sample; every case slide has a 1-5 "Case: MakCik Aminah" progress strip; removed duplicate slides "The 5 phases" and "Training hub"; "Visual story" tags renamed "Method in pictures".
-Tested in Chromium (desktop and phone widths) with no script errors. Live GitHub and CDN fonts not tested.
