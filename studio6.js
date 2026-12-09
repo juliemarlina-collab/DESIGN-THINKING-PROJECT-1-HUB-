@@ -120,7 +120,7 @@ function ticks(){
     agenda:!!vis.agenda};
   var n=0;o.querySelectorAll(".obp-c").forEach(function(c){var ok=got[c.dataset.k];if(ok)n++;c.classList.toggle("ok",!!ok)});
   document.getElementById("obpN").textContent=n+" / 4";document.getElementById("obpF").style.width=n*25+"%";
-  o.classList.toggle("full",n===4)}
+  var nx=false;o.querySelectorAll(".obp-c").forEach(function(c){var is=!nx&&!c.classList.contains("ok");if(is)nx=true;c.classList.toggle("nx",is)});o.classList.toggle("full",n===4)}
 document.addEventListener("click",function(e){var c=e.target.closest(".obp-c");if(c&&c.dataset.k==="agenda"){var v=ls("dtjke6vis")||{};v.agenda=1;ls("dtjke6vis",v)}setTimeout(ticks,300)});
 document.addEventListener("input",function(){clearTimeout(ticks.t);ticks.t=setTimeout(ticks,600)});
 setInterval(ticks,2500);setTimeout(ticks,500);
@@ -145,3 +145,17 @@ function stepper(){
 stepper();
 })();
 })();
+
+/* welcome-back resume bar */
+(function(){try{
+  var ph=document.body.dataset.phase||"",ok=/^(empathy|define|ideate|prototype|test)$/;
+  if(ok.test(ph)){localStorage.setItem("dtjke6last",ph)}
+  var last=localStorage.getItem("dtjke6last"),St=window.S||{};
+  var team=St["g.team"]||St["g.no"]||"";
+  if(!last||!ok.test(last))return;
+  var cta=document.querySelector(".webhero-copy");if(!cta||document.getElementById("resume"))return;
+  var names={empathy:"Empathy",define:"Define",ideate:"Ideate",prototype:"Prototype",test:"Test"};
+  var a=document.createElement("a");a.id="resume";a.className="resume";a.href=last+".html";
+  a.innerHTML='<span>'+bi("Welcome back"+(team?", "+team:""),"Selamat kembali"+(team?", "+team:""))+'</span><b>'+bi("Resume "+names[last],"Sambung "+names[last])+' &#8599;</b>';
+  cta.appendChild(a);
+}catch(e){}})();

@@ -245,3 +245,6 @@ body[data-phase=define] .example-box{background:#efe9ff;border-left-color:#b9a7f
 
 .sbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .sbq .sba input{min-width:0;width:100%}
+.resume{display:inline-flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(228,255,60,.5);color:#fff;text-decoration:none;font-size:15px}
+.resume b{color:#e4ff3c}
+.obp-c.nx{outline:2px solid #e4ff3c;outline-offset:2px}
