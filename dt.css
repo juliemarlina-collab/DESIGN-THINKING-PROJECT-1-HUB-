@@ -234,3 +234,11 @@ body.lf .en,body.lf .bm,body.lf .webhero h1{animation:lfade .4s ease both}
 body[data-phase=define] .emp-studio .tag{background:#b9a7ff;color:#111}
 body[data-phase=define] .emp-studio .step-kicker{color:#5a3fb0}
 body[data-phase=define] .example-box{background:#efe9ff;border-left-color:#b9a7ff}
+/* sample-case banner + compare */
+.sbanner{display:flex;gap:12px;align-items:flex-start;background:#111;color:#fff;border-left:6px solid var(--lime);border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:14px;line-height:1.5}
+.sbanner b{flex:none;background:var(--lime);color:#111;border-radius:99px;padding:3px 12px;font-size:11px;font-weight:900;letter-spacing:.08em}
+.sbanner>span{color:#e6e6e6}.sbanner b span{color:#111}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cmp>div{border-radius:16px;padding:16px;color:#111}.cmp-a{background:#efe9ff;border:1px dashed #8b72e0}.cmp-b{background:#f1f8cf;border:2px solid #a0b51b}
+.cmp b{display:block;font:400 18px var(--h);text-transform:uppercase;margin-bottom:8px}.cmp ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}.sbanner{flex-direction:column;gap:8px}}
