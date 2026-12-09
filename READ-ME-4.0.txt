@@ -1,4 +1,0 @@
-DT Studio 4.0 — Collection-first UX
-Replace index.html, empathy.html, studio3.js. Add define.html, ideate.html, prototype.html, test.html, studio4.css. Keep website.css, studio3.css, worksheets.html and assets from DT Studio 3.0. No deletion required.
-The five modules now have separate URLs, but share a single activity engine. Existing storage key dtjke2 is retained. Define through Test still use prior learning content; electrical case study content update is not included. Google Sheets endpoint remains unconfigured.
-Local Chromium injected-page render: 1440px and 390px widths; five cards, one active section, no dropdown, mobile task toggle, local state mock checked. Live/multi-page navigation and CDN fonts could not be verified because browser network access was blocked.
