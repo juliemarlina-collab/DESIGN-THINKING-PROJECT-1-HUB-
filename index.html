@@ -155,7 +155,7 @@ body:not([data-ph]) .slot .vz.miss{display:none}body:not([data-ph]) .slot:has(.v
 @media(max-width:900px){.ib kbd{display:none}.nav-in{padding:6px 10px;gap:6px}.logo{font-size:18px}}
 </style>
 <header class="nav"><div class="nav-in">
- <button class="logo" id="home">DT<i>.</i>day</button>
+ <button class="logo" id="home">DT<i>.</i> STUDIO</button>
  <nav class="chips" id="chips"></nav>
  <button class="ib" id="sbtn" aria-label="Search">Search <kbd>Ctrl K</kbd></button>
 </div><div class="pbar"><b id="pb"></b></div></header>
@@ -273,7 +273,7 @@ ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .deckrow{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed #333;align-items:start}
 .deckrow b{font-family:var(--h);font-size:22px;color:var(--lime)}.deckrow div{font-size:clamp(15px,1.6vw,20px)}.deckrow small{display:block;color:#aaa}
 </style>
-<main id="deck"></main>
+<div id="sectionnav" class="sectionnav" aria-label="Section contents"></div><main id="deck"></main>
 
 <style>
 .bar{background:#000;border-top:1px solid #222;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px 14px;z-index:50}
@@ -322,9 +322,10 @@ ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
  <div class="rt"><button class="mode" id="lang" aria-label="Language">EN + BM</button><button class="mode" id="mode">My device</button><button class="ib" id="fs">Full screen</button></div>
 </footer>
 <div id="bigT"><div><b id="bigB">00:00</b><br><small>Tap anywhere to close</small></div></div>
-<div class="ovl" id="ovl" role="dialog" aria-label="Search"><div class="sbox"><input type="text" id="sq" placeholder="Search slides, prompts, tips… e.g. transcribe, POV, hero, 17 Dec" autocomplete="off"><div class="sres" id="sres"></div><div class="sh">Esc to close · Enter opens the first result</div></div></div>
+<div class="ovl" id="ovl" role="dialog" aria-label="Search"><div class="sbox"><input type="text" id="sq" placeholder="Search sections, prompts, tips… e.g. transcribe, POV, hero, 17 Dec" autocomplete="off"><div class="sres" id="sres"></div><div class="sh">Esc to close · Enter opens the first result</div></div></div>
 <div class="toast" id="toast"></div><div id="lb" role="dialog" aria-label="Image viewer"><button class="x" id="lbx" aria-label="Close">&#10005;</button><button class="l" id="lbp" aria-label="Previous">&#9664;</button><div><img id="lbi" alt=""><div class="lc" id="lbc"></div></div><button class="r" id="lbn" aria-label="Next">&#9654;</button></div><div class="saved" id="saved">Saved</div>
 
+<link rel="stylesheet" href="website.css">
 <script>
 /* ===== CONFIG: paste a Google Apps Script web app URL to show the "Send to lecturer" button. DECK_URL: link to the 17 Dec presentation template. ===== */
 var SUBMIT_URL = "";
@@ -618,6 +619,15 @@ refsSlide();
 add("wrap","hall","dk","Closing questions",'<video class="bgv" muted loop playsinline poster="assets/hero-sticky-notes.webp" preload="metadata" src="assets/hero-present.mp4"></video><div class="bgs"></div>'+hall("Before you go","Close",bl(["What surprised you from your users?","What changed after testing?","Which problem from today could become your final year project?"])+'<p class="sub" style="margin-top:22px"><span class="script" style="color:var(--lime);font-size:1.5em">Terima kasih!</span> Finish your after survey and save your pack.</p>'),{timer:3});
 add("wrap","work","cream","After survey and save pack",'<div class="in" style="justify-content:flex-start"><div class="wh"><h2>Wrap-up</h2></div>'+tabsHTML([["After survey",postBox()],["Knowledge check",quizCard("post")],["Save and print",'<p class="sm" style="margin-bottom:14px">Everything you typed is saved on this device automatically. Use these buttons to keep your work or hand it in.</p><div class="pk"><button id="bCopy">Copy full pack<small>Paste into Word, Docs or WhatsApp</small></button><button id="bTxt">Download pack (.txt)<small>Plain text file</small></button><button id="bPrint">Print my pack<small>Clean A4, one phase per page</small></button><button id="bCsv">Download research data (.csv)<small>Before and after answers</small></button><button id="bSend" style="display:none">Send to lecturer<small>Uploads your pack</small></button><button id="bBackup">Backup my work (.json)<small>Save the editable data from this device</small></button><button id="bRestore">Restore a backup<small>Choose a previously saved JSON file</small></button><button id="bReset" class="dng">Clear everything<small>Tap twice to confirm</small></button></div><p class="sm" style="margin-top:14px">If Print or Download does nothing in your viewer, use Copy full pack and paste it into a document.</p>']])+'</div>',{c:"#e4ff3c",timer:0,id:"pack"});
 
+/* Responsive website entry points */
+function entry(id){return SL.find(function(s){return s.id===id})}
+var homeEntry=entry('cover');
+homeEntry.title='Home · Electrical Innovation Studio';
+homeEntry.html='<div class="webhero"><div class="webhero-copy"><span class="webeyebrow">DEE40202 · JKE PROJECT 1</span><h1>'+bi('Think human.<br><em>Design smart.</em><br>Engineer change.','Fahami manusia.<br><em>Reka pintar.</em><br>Cipta perubahan.')+'</h1><p>'+bi('Turn real human needs into meaningful electrical and electronic innovations.','Tukar keperluan manusia kepada inovasi elektrik dan elektronik yang bermakna.')+'</p><div class="webactions"><button class="btn lime" data-js="welcome">'+bi('Start here','Mula di sini')+' ↗</button><button class="btn ghost" data-js="pretest">'+bi('Pre-test','Pra-ujian')+'</button></div><small>10 Dec 2026 · 8.30 am – 5.00 pm · Dewan Wawasan, POLIPD</small></div><div class="webhero-art"><img src="assets/hero-team.webp" alt="Students collaborating in a design thinking workshop" fetchpriority="high"><span>DESIGN THINKING × ELECTRICAL ENGINEERING</span></div></div><div class="webticker">EMPATHY <b>✳</b> DEFINE <b>✳</b> IDEATE <b>✳</b> PROTOTYPE <b>✳</b> TEST</div><div class="webwrap"><span class="webeyebrow">'+bi('YOUR LEARNING JOURNEY','PERJALANAN PEMBELAJARAN')+'</span><h2>'+bi('Start with people. Build with purpose.','Mulakan dengan manusia. Bina dengan tujuan.')+'</h2><p>'+bi('Complete the preparation first, then explore each phase at your own pace.','Lengkapkan persediaan dahulu, kemudian terokai setiap fasa.')+'</p><div class="webcards">'+[['welcome','01','Welcome','Selamat datang','Understand the challenge','Fahami cabaran'],['group','02','Group setup','Persediaan kumpulan','Assign roles and enter group details','Tetapkan peranan dan isi maklumat'],['pretest','03','Pre-test','Pra-ujian','Complete the baseline assessment','Lengkapkan penilaian awal'],['agenda','04','Agenda','Agenda','Explore today’s schedule','Lihat jadual hari ini']].map(function(x){return '<button class="webcard" data-js="'+x[0]+'"><small>'+x[1]+'</small><strong>'+bi(x[2],x[3])+'</strong><span>'+bi(x[4],x[5])+'</span><b>↗</b></button>'}).join('')+'</div><h2 class="webheading">'+bi('Explore the five phases','Terokai lima fasa')+'</h2><div class="webmodules">'+PH.map(function(p){return '<button class="webmodule" style="--accent:'+p.c+'" data-jg="'+p.id+'"><img src="assets/cover-'+p.id+'.webp" alt="" loading="lazy"><span><small>'+p.n+' · '+p.time+'</small><strong>'+p.name+'</strong><b>↗</b></span></button>'}).join('')+'</div><h2 class="webheading">'+bi('Workshop toolkit','Kit bengkel')+'</h2><div class="webactions"><button class="btn ghost" data-js="promptbank">AI Prompt Bank</button><button class="btn ghost" data-js="follow">'+bi('Case study','Kajian kes')+'</button><a class="btn ghost" href="worksheets.html">'+bi('Print worksheets','Cetak templat')+'</a><button class="btn ghost" data-js="pack">'+bi('Save work','Simpan kerja')+'</button></div></div>';
+var w=entry('welcome');w.cls='dk';w.html='<div class="webwrap webwelcome"><span class="webeyebrow">01 / '+bi('GET STARTED','MULA')+'</span><h2>'+bi('Welcome to the Electrical Innovation Studio','Selamat datang ke Studio Inovasi Elektrik')+'</h2><p class="weblead">'+bi('Your mission: understand a real user, identify a meaningful problem and propose an electrical or electronic solution that is practical, affordable and safe to demonstrate.','Misi anda: fahami pengguna sebenar, kenal pasti masalah dan cadangkan penyelesaian elektrik atau elektronik yang praktikal, mampu milik dan selamat untuk demonstrasi.')+'</p><div class="webcards">'+[['01','Set up your group','Sediakan kumpulan','Assign roles.','Tetapkan peranan.','group'],['02','Complete the pre-test','Lengkapkan pra-ujian','Answer honestly before learning.','Jawab dengan jujur sebelum belajar.','pretest'],['03','Explore the agenda','Terokai agenda','Follow the five phases.','Ikuti lima fasa.','agenda']].map(function(x){return '<button class="webcard" data-js="'+x[5]+'"><small>'+x[0]+'</small><strong>'+bi(x[1],x[2])+'</strong><span>'+bi(x[3],x[4])+'</span><b>↗</b></button>'}).join('')+'</div><div class="webnote"><h3>'+bi('Engineering mindset','Pemikiran kejuruteraan')+'</h3><p>'+bi('Do not start with a product or a sensor. Start with evidence of a user need. Compare existing solutions, explain why each electrical component is needed, and plan safe low-voltage tests.','Jangan mula dengan produk atau sensor. Mula dengan bukti keperluan pengguna. Bandingkan penyelesaian sedia ada, jelaskan fungsi komponen dan rancang ujian voltan rendah yang selamat.')+'</p></div><button class="btn lime" data-js="group">'+bi('Continue to group setup','Teruskan ke persediaan kumpulan')+' ↗</button></div>';
+var pre=entry('pretest');pre.html='<div class="in webpre"><span class="webeyebrow">03 / '+bi('BEFORE YOU BEGIN','SEBELUM BERMULA')+'</span><h2>'+bi('Pre-test','Pra-ujian')+'</h2><p class="weblead">'+bi('Take about 5 minutes. Complete the three sections below. Use your group-based code, not your name. Research consent is optional. Answers stay on this device unless exported.','Ambil kira-kira 5 minit. Lengkapkan tiga bahagian di bawah. Guna kod kumpulan, bukan nama. Persetujuan penyelidikan adalah pilihan. Jawapan disimpan pada peranti ini kecuali dieksport.')+'</p><div class="webpre-progress" id="webpreProgress" aria-live="polite"></div><h3>01 · '+bi('Research code','Kod penyelidikan')+'</h3>'+consentRow()+'<h3>02 · '+bi('Before survey','Tinjauan awal')+'</h3>'+startSurvey()+'<h3>03 · '+bi('Knowledge check','Semakan pengetahuan')+'</h3>'+quizCard('pre')+'<div class="webactions"><button class="btn dark" id="finishPre">'+bi('Save and continue','Simpan dan teruskan')+' ↗</button><button class="btn out" data-js="welcome">'+bi('Back to welcome','Kembali')+'</button></div><p id="preNotice" role="status"></p></div>';
+entry('pretest-hall').html='<div class="in"><span class="tag">PRE-TEST</span><h2 class="mid">'+bi('Complete your pre-test','Lengkapkan pra-ujian')+'</h2><p>'+bi('Open the pre-test on your own device. Enter a code, complete the survey and answer five knowledge questions.','Buka pra-ujian pada peranti sendiri. Masukkan kod, lengkapkan tinjauan dan jawab lima soalan.')+'</p><button class="btn lime" data-js="pretest">'+bi('Open pre-test','Buka pra-ujian')+' ↗</button></div>';
+
 /* ---------- render deck ---------- */
 var GR=[["intro","Intro","#e4ff3c"],["empathy","Empathy","#ffb3d1"],["define","Define","#b9a7ff"],["ideate","Ideate","#e4ff3c"],["prototype","Prototype","#ffa566"],["test","Test","#8fd6ff"],["wrap","Wrap-up","#e4ff3c"]];
 var deck=document.getElementById("deck");
@@ -660,14 +670,20 @@ function derive(){
 derive();
 
 /* ---------- navigation ---------- */
-var cur=0,hallMode=false;try{hallMode=localStorage.getItem("dtmode")=="hall"}catch(e){}
+var cur=0,hallMode=false;
 function allowed(i){return !(hallMode&&SL[i].kind=="work")}
-function nav(i,back){if(i<0||i>=els.length)return;els[cur].classList.remove("on","back");cur=i;var e=els[i];e.classList.toggle("back",!!back);e.classList.add("on");e.scrollTop=0;
- var g=SL[i].g;document.querySelectorAll("#chips button").forEach(function(b){b.classList.toggle("on",b.dataset.g==g)});
- var vis=0,pos=0;SL.forEach(function(s,j){if(allowed(j)){vis++;if(j<=i)pos++}});document.getElementById("cnt").textContent=(allowed(i)?pos:"·")+" / "+vis;document.getElementById("pb").style.width=(allowed(i)?pos/vis*100:100)+"%";
- try{history.replaceState(null,"","#s"+(i+1))}catch(x){}
+function nav(i,back){if(i<0||i>=els.length)return;cur=i;var e=els[i],g=SL[i].g;var group=g!=='intro';
+ els.forEach(function(el,j){el.classList.toggle('on',allowed(j)&&(group?SL[j].g===g:j===i));el.classList.remove('back')});
+ document.querySelectorAll('#chips button').forEach(function(b){b.classList.toggle('on',b.dataset.g===g)});
+ var links=SL.map(function(x,j){return {x:x,j:j}}).filter(function(a){return a.x.g===g&&allowed(a.j)});
+ var sn=document.getElementById('sectionnav');sn.innerHTML=links.map(function(a){return '<button type="button" data-section="'+a.j+'" class="'+(a.j===i?'active':'')+'">'+esc(a.x.id==='cover'?'Home':a.x.id==='group'?'Group setup':a.x.title)+'</button>'}).join('');sn.hidden=SL[i].id==='cover';
+ document.getElementById('cnt').textContent=GR.find(function(x){return x[0]===g})[1];document.getElementById('pb').style.width=(GR.findIndex(function(x){return x[0]===g})/6*100)+'%';
+ try{history.replaceState(null,'','#s'+(i+1))}catch(x){}
  if(!tRun){var m=SL[i].timer;if(m){tSel.value=m;tSet(m*60)}}
- growAll(e);document.querySelectorAll('video').forEach(function(v){if(e.contains(v)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})}
+ growAll(deck);document.querySelectorAll('video').forEach(function(v){v.pause()});
+ if(group&&e!==els.find(function(el,j){return SL[j].g===g&&allowed(j)}))e.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+ document.getElementById('sectionnav').addEventListener('click',function(ev){var b=ev.target.closest('[data-section]');if(b)nav(+b.dataset.section)});
 function step(d){var i=cur;do{i+=d}while(i>=0&&i<SL.length&&!allowed(i));if(i>=0&&i<SL.length)nav(i,d<0)}
 function jumpG(g){for(var i=0;i<SL.length;i++){if(SL[i].g==g&&allowed(i)){nav(i,i<cur);return}}}
 document.getElementById("next").onclick=function(){step(1)};document.getElementById("prev").onclick=function(){step(-1)};
@@ -675,8 +691,8 @@ document.getElementById("home").onclick=function(){nav(0,true)};
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b)jumpG(b.dataset.g)});
 document.getElementById("plan").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(b)jumpG(b.dataset.pg)});
 document.addEventListener("click",function(e){var n=e.target.closest("[data-next]");if(n)step(1);var t=e.target.closest(".tabs button");if(t){var w=t.closest(".in"),i=+t.dataset.tab;w.querySelectorAll(".tabs button").forEach(function(b,j){b.classList.toggle("on",j==i)});w.querySelectorAll(".tp").forEach(function(p,j){p.classList.toggle("on",j==i)});growAll(w)}});
-var mb=document.getElementById("mode");function setMode(h){hallMode=h;mb.textContent=h?"Hall view":"My device";mb.classList.toggle("hall",h);try{localStorage.setItem("dtmode",h?"hall":"dev")}catch(e){}if(!allowed(cur))step(-1);else nav(cur)}
-mb.onclick=function(){setMode(!hallMode);toast(hallMode?"Hall view: projector slides only":"My device: all slides with templates")};
+var mb=document.getElementById("mode");function setMode(h){hallMode=h;mb.textContent=h?"Trainer view":"Student view";mb.classList.toggle("hall",h);try{localStorage.setItem("dtmode",h?"hall":"dev")}catch(e){}if(!allowed(cur))step(-1);else nav(cur)}
+mb.onclick=function(){setMode(!hallMode);toast(hallMode?"Trainer view: teaching sections only":"Student view: all sections with templates")};
 document.getElementById("fs").onclick=function(){try{var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen().catch(function(){toast("Full screen is blocked here. Use F11 in your browser.")})}catch(e){toast("Full screen is blocked here. Use F11.")}};
 var tx0=0,ty0=0;deck.addEventListener("touchstart",function(e){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 deck.addEventListener("touchend",function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.closest(".work,.both"))return;var dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)},{passive:true});
@@ -742,7 +758,7 @@ document.addEventListener("keydown",function(e){var typing=/INPUT|TEXTAREA|SELEC
 /* ---------- hub: language, lightbox, jumps ---------- */
 var LN={en:"EN",bm:"BM"},LO=["en","bm"];
 function setLang(l){document.body.dataset.lang=l;document.getElementById("lang").innerHTML='<span class="lo'+(l=="en"?" on":"")+'">EN</span> | <span class="lo'+(l=="bm"?" on":"")+'">BM</span>';try{localStorage.setItem("dtlang",l)}catch(e){}}
-document.getElementById("lang").onclick=function(){var c=document.body.dataset.lang||"en";setLang(LO[(LO.indexOf(c)+1)%2]);toast("Language: "+LN[document.body.dataset.lang])};
+document.getElementById("lang").onclick=function(){var c=document.body.dataset.lang||"en";setLang(LO[(LO.indexOf(c)+1)%2]);preStatus();toast("Language: "+LN[document.body.dataset.lang])};
 var sl0="en";try{sl0=localStorage.getItem("dtlang")||"en"}catch(e){}setLang(LN[sl0]?sl0:"en");
 function jumpId(id){for(var i=0;i<SL.length;i++)if(SL[i].id==id){if(SL[i].kind=="work"&&hallMode)setMode(false);nav(i,i<cur);return}}
 var lbEl=document.getElementById("lb"),lbI=document.getElementById("lbi"),lbC=document.getElementById("lbc"),lbList=[],lbPos=0;
@@ -779,6 +795,8 @@ document.addEventListener("mouseover",function(e){var p=e.target.closest&&e.targ
  document.getElementById('drawDownload').onclick=function(){var out=document.createElement('canvas');out.width=960;out.height=800;var x=out.getContext('2d');cs.forEach(function(c,i){x.drawImage(c,(i%6)*160,Math.floor(i/6)*160)});out.toBlob(function(blob){if(blob)exportBlob(blob,'30-circles-sketches.png')})};
 })();
 
+function preStatus(){var el=document.getElementById('webpreProgress');if(!el)return;var required=['me.code','me.grp','pre.ai','pre.prob'].concat(LK.map(function(_,i){return 'pre.l'+i}),KQ.map(function(_,i){return 'pre.kq'+i}));var n=required.filter(function(k){return S[k]!=null&&String(S[k]).trim()!==''}).length;el.textContent=n+' / '+required.length+' '+(document.body.dataset.lang==='bm'?'jawapan dilengkapkan':'responses completed');return n===required.length}
+document.getElementById('deck').addEventListener('input',preStatus);document.getElementById('deck').addEventListener('change',preStatus);document.getElementById('finishPre').onclick=function(){if(!preStatus()){document.getElementById('preNotice').textContent='Please complete all three sections / Sila lengkapkan ketiga-tiga bahagian.';return}try{localStorage.setItem('dtjke2',JSON.stringify(S))}catch(e){document.getElementById('preNotice').textContent='Storage unavailable. Please export your work.';return}toast('Pre-test saved on this device');jumpId('agenda')};preStatus();
 /* ---------- start ---------- */
 setMode(hallMode);
 var h0=parseInt((location.hash||"").replace("#s",""),10);nav(h0>0&&h0<=els.length&&allowed(h0-1)?h0-1:0);
