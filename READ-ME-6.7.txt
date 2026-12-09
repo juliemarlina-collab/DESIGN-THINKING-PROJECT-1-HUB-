@@ -1,0 +1,6 @@
+DT Studio 6.7 (UPDATE ONLY)
+Upload and replace: 6 HTML files, studio3.js, studio6.js, dt.css. Then Ctrl+Shift+R.
+- Prototype: duplicate "Quick prototype" table removed from the template (kept once in "Pick the fastest prototype").
+- Prototype AI helper now includes "Materials list under RM20".
+- Test AI helper now includes "5 test tasks for my prototype". Ideate AI helper includes "SCAMPER for my idea".
+- Test: T12 feedback board unified to I like / I wish / What if (matches steps, pitch and sample).

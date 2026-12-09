@@ -242,3 +242,6 @@ body[data-phase=define] .example-box{background:#efe9ff;border-left-color:#b9a7f
 .cmp>div{border-radius:16px;padding:16px;color:#111}.cmp-a{background:#efe9ff;border:1px dashed #8b72e0}.cmp-b{background:#f1f8cf;border:2px solid #a0b51b}
 .cmp b{display:block;font:400 18px var(--h);text-transform:uppercase;margin-bottom:8px}.cmp ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}
 @media(max-width:700px){.cmp{grid-template-columns:1fr}.sbanner{flex-direction:column;gap:8px}}
+
+.sbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sbq .sba input{min-width:0;width:100%}
