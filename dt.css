@@ -228,3 +228,9 @@ body.lf .en,body.lf .bm,body.lf .webhero h1{animation:lfade .4s ease both}
 .bar{background:rgba(10,10,12,.72)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12)}
 .nav{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(16,16,18,.86)!important}
 @media(prefers-reduced-motion:reduce){body.lf *,.jr.stp>div.act{animation:none!important}.pnl.hl{transform:none}}
+/* shared emp-studio card readable on any phase page */
+.emp-studio>p,.emp-studio .emp-lead,.emp-studio .step-label,.emp-studio h3{color:#161616}
+.emp-studio .emp-task,.emp-studio .emp-task>p,.emp-studio .emp-task label{color:#161616}
+body[data-phase=define] .emp-studio .tag{background:#b9a7ff;color:#111}
+body[data-phase=define] .emp-studio .step-kicker{color:#5a3fb0}
+body[data-phase=define] .example-box{background:#efe9ff;border-left-color:#b9a7ff}
